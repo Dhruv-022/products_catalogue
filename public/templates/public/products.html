@@ -1093,7 +1093,20 @@
 
 @media (max-width: 750px) {
     .products-hero {
-        min-height: calc(100vh - 72px);
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+    .products-scroll-wrapper {
+        left: 0;
+        right: 0;
+        width: fit-content;
+        margin: 0 auto;
+    }
+    .products-scroll-wrapper.scroll-reveal {
+        transform: translateY(30px) scale(0.97);
+    }
+    .products-scroll-wrapper.scroll-reveal.is-visible {
+        transform: translateY(0) scale(1);
     }
     .products-hero-content {
         padding: 40px 25px 60px;
