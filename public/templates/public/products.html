@@ -802,7 +802,6 @@
     align-items: center;
     gap: 20px;
     width: 100%;
-    flex-wrap: wrap;
 }
 
 .modal-title-brands-row h3 {
@@ -810,9 +809,10 @@
     color: var(--text-primary);
     font-size: 21px;
     font-weight: 800;
+    white-space: nowrap;
 }
 
-/* DESKTOP BRAND LOGOS (LARGER & COMPLETELY BORDERLESS/BOX-FREE) */
+/* BRAND LOGOS STRIP (BORDERLESS & BOX-FREE ON BOTH PC & MOBILE) */
 .category-header-brands-strip {
     display: flex;
     align-items: center;
@@ -861,79 +861,6 @@
     font-size: 13.5px;
     font-weight: 800;
     white-space: nowrap;
-}
-
-/* MOBILE-ONLY AVAILABLE BRANDS TOGGLE BUTTON & DRAWER */
-.mobile-brands-toggle-btn {
-    display: none;
-    align-items: center;
-    gap: 5px;
-    padding: 5px 12px;
-    border-radius: 20px;
-    border: 1px solid rgba(30, 96, 145, 0.35);
-    background: rgba(30, 96, 145, 0.08);
-    color: var(--accent-cyan);
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: all 0.2s ease;
-}
-
-.mobile-brands-toggle-btn svg {
-    transition: transform 0.25s ease;
-}
-
-.mobile-brands-toggle-btn.active {
-    background: var(--accent-cyan);
-    color: #ffffff;
-    border-color: var(--accent-cyan);
-}
-
-.mobile-brands-toggle-btn.active svg {
-    transform: rotate(180deg);
-}
-
-.mobile-brands-drawer {
-    display: none;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px 18px;
-    padding: 12px 18px;
-    background: var(--card-inner-bg);
-    border-bottom: 1px solid var(--brand-border);
-    flex-shrink: 0;
-}
-
-.mobile-brands-drawer.open {
-    display: flex;
-}
-
-.mobile-brands-drawer .mobile-brand-item {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-}
-
-.mobile-brands-drawer .mobile-brand-item img {
-    max-height: 36px;
-    max-width: 95px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    display: block;
-    mix-blend-mode: multiply;
-}
-
-.mobile-brands-drawer .mobile-brand-item span {
-    color: #0f172a;
-    font-size: 13px;
-    font-weight: 800;
 }
 
 .modal-close {
@@ -1202,10 +1129,33 @@
         padding: 20px;
     }
     .product-modal-header {
+        align-items: flex-start;
         padding: 14px 18px;
+        gap: 10px;
+    }
+    .modal-title-brands-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    .modal-title-brands-row h3 {
+        font-size: 18px;
+        white-space: normal;
+        line-height: 1.25;
     }
     .category-header-brands-strip {
-        display: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 14px;
+        width: 100%;
+        overflow-x: visible;
+    }
+    .category-header-brand-pill img {
+        max-height: 28px !important;
+        max-width: 80px !important;
+    }
+    .category-header-brand-pill span {
+        font-size: 12px;
     }
     .product-modal-overlay {
         padding: 12px;
@@ -1548,11 +1498,10 @@
                             </div>
                         </div>
 
-                        <!-- TITLE + BRAND LOGOS ROW -->
+                        <!-- TITLE + BRAND LOGOS ROW (SHOWN DIRECTLY ON BOTH DESKTOP & MOBILE) -->
                         <div class="modal-title-brands-row">
                             <h3>{{ category.name }}</h3>
 
-                            <!-- DESKTOP HORIZONTAL BRAND LOGOS -->
                             <div class="category-header-brands-strip">
                                 {% for subcategory in category.subcategories.all %}
                                     {% for brand in subcategory.brands.all %}
@@ -1568,19 +1517,6 @@
                                     {% endfor %}
                                 {% endfor %}
                             </div>
-
-                            <!-- MOBILE-ONLY AVAILABLE BRANDS BUTTON -->
-                            <button
-                                type="button"
-                                class="mobile-brands-toggle-btn"
-                                data-target="mobile-brands-{{ category.id }}"
-                                onclick="toggleMobileBrands(this, 'mobile-brands-{{ category.id }}')"
-                            >
-                                <span>Available Brands</span>
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                </svg>
-                            </button>
                         </div>
 
                     </div>
@@ -1595,24 +1531,6 @@
                         &times;
                     </button>
 
-                </div>
-
-
-                <!-- MOBILE-ONLY COLLAPSIBLE BRANDS DRAWER -->
-                <div id="mobile-brands-{{ category.id }}" class="mobile-brands-drawer">
-                    {% for subcategory in category.subcategories.all %}
-                        {% for brand in subcategory.brands.all %}
-                            {% if brand.is_active %}
-                            <div class="mobile-brand-item" data-brand-id="{{ brand.id }}" title="{{ brand.name }}">
-                                {% if brand.logo %}
-                                <img src="{{ brand.logo.url }}" alt="{{ brand.name }}">
-                                {% else %}
-                                <span>{{ brand.name }}</span>
-                                {% endif %}
-                            </div>
-                            {% endif %}
-                        {% endfor %}
-                    {% endfor %}
                 </div>
 
 
@@ -1771,7 +1689,7 @@
 document.addEventListener("DOMContentLoaded", function() {
 
     /* ---------------------------------------------------------
-       0. DEDUPLICATION & DEVICE-ADAPTIVE BRAND HEADER DISPLAY
+       0. GUARANTEED DEDUPLICATION OF HEADER BRAND LOGOS
     --------------------------------------------------------- */
     const brandStrips = document.querySelectorAll('.category-header-brands-strip');
     brandStrips.forEach(function(strip) {
@@ -1788,55 +1706,12 @@ document.addEventListener("DOMContentLoaded", function() {
                 }
             }
         });
-    });
 
-    const mobileDrawers = document.querySelectorAll('.mobile-brands-drawer');
-    mobileDrawers.forEach(function(drawer) {
-        const seenBrandIds = new Set();
-        const brandItems = drawer.querySelectorAll('.mobile-brand-item');
-
-        brandItems.forEach(function(item) {
-            const brandId = item.getAttribute('data-brand-id');
-            if (brandId) {
-                if (seenBrandIds.has(brandId)) {
-                    item.remove();
-                } else {
-                    seenBrandIds.add(brandId);
-                }
-            }
-        });
-
+        /* Hide the strip container if this category has 0 active brands so it adds no extra gap on mobile */
         if (seenBrandIds.size === 0) {
-            drawer.setAttribute('data-empty', 'true');
+            strip.style.display = 'none';
         }
     });
-
-    function syncResponsiveBrandHeader() {
-        const isMobile = window.innerWidth <= 900 || window.screen.width <= 900;
-
-        brandStrips.forEach(function(strip) {
-            strip.style.setProperty('display', isMobile ? 'none' : 'flex', 'important');
-        });
-
-        document.querySelectorAll('.mobile-brands-toggle-btn').forEach(function(btn) {
-            const targetId = btn.getAttribute('data-target');
-            const drawer = targetId ? document.getElementById(targetId) : null;
-            const isEmpty = drawer && drawer.getAttribute('data-empty') === 'true';
-
-            if (isMobile && !isEmpty) {
-                btn.style.setProperty('display', 'inline-flex', 'important');
-            } else {
-                btn.style.setProperty('display', 'none', 'important');
-                if (drawer) {
-                    drawer.classList.remove('open');
-                    btn.classList.remove('active');
-                }
-            }
-        });
-    }
-
-    syncResponsiveBrandHeader();
-    window.addEventListener('resize', syncResponsiveBrandHeader);
 
 
     /* ---------------------------------------------------------
@@ -2064,26 +1939,7 @@ function handleCategoryDropdownSelect(categoryId) {
 
 
 /* =========================================================
-   7. MOBILE BRANDS DRAWER TOGGLE
-========================================================= */
-
-function toggleMobileBrands(btn, drawerId) {
-
-    const drawer = document.getElementById(drawerId);
-
-    if (!drawer) {
-        return;
-    }
-
-    const isOpen = drawer.classList.toggle("open");
-
-    btn.classList.toggle("active", isOpen);
-
-}
-
-
-/* =========================================================
-   8. MODAL SWITCHER FUNCTIONS (FLICKER-FREE OVERLAY FIX)
+   7. MODAL SWITCHER FUNCTIONS (FLICKER-FREE OVERLAY FIX)
 ========================================================= */
 
 function openCategoryModal(modalId) {
@@ -2110,12 +1966,6 @@ function closeCategoryModal(modalId) {
     }
 
     modal.classList.remove("active");
-
-    /* Reset mobile brands drawer when closing modal */
-    const drawer = modal.querySelector(".mobile-brands-drawer");
-    const toggleBtn = modal.querySelector(".mobile-brands-toggle-btn");
-    if (drawer) drawer.classList.remove("open");
-    if (toggleBtn) toggleBtn.classList.remove("active");
 
     if (!document.querySelector(".product-modal-overlay.active")) {
         document.body.style.overflow = "";
