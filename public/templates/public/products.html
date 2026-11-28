@@ -799,7 +799,7 @@
 .modal-title-brands-row {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 18px;
     width: 100%;
 }
 
@@ -814,7 +814,7 @@
 .category-header-brands-strip {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 14px;
     overflow-x: auto;
     padding: 2px 0;
     scrollbar-width: none;
@@ -828,25 +828,26 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 32px;
-    min-width: 58px;
-    padding: 3px 8px;
-    background: #ffffff;
-    border-radius: 8px;
-    border: 1px solid var(--brand-border);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    height: 40px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
     flex-shrink: 0;
 }
 
 .category-header-brand-pill img {
-    max-height: 20px;
-    max-width: 60px;
+    max-height: 36px;
+    max-width: 95px;
+    width: auto;
+    height: auto;
     object-fit: contain;
+    display: block;
 }
 
 .category-header-brand-pill span {
     color: #0f172a;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 800;
     white-space: nowrap;
 }
@@ -1022,59 +1023,6 @@
     margin: 0;
 }
 
-.product-brands-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    gap: 12px;
-    margin-top: 6px;
-}
-
-.product-brand-card {
-    background: var(--card-surface);
-    border: 1px solid var(--brand-border);
-    border-radius: 12px;
-    padding: 12px 10px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
-    transition: transform 0.25s ease, border-color 0.25s ease;
-}
-
-.product-brand-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent-cyan);
-}
-
-.product-brand-logo-box {
-    width: 100%;
-    height: 48px;
-    border-radius: 8px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #ffffff;
-    padding: 6px;
-    box-sizing: border-box;
-    border: 1px solid var(--brand-border);
-}
-
-.product-brand-logo-box img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-}
-
-.product-brand-title {
-    font-size: 12.5px;
-    font-weight: 800;
-    color: var(--text-primary);
-}
-
 
 /* =========================================================
    EMPTY STATE
@@ -1181,9 +1129,6 @@
     .product-detail-body {
         padding: 16px;
         gap: 12px;
-    }
-    .product-brands-grid {
-        grid-template-columns: repeat(2, 1fr);
     }
     .product-detail-hero-image {
         max-width: 100%;
@@ -1679,35 +1624,6 @@
                             <p class="product-detail-description">{{ subcategory.description }}</p>
                         </div>
                         {% endif %}
-
-                        <!-- BRANDS SECTION -->
-                        {% with active_brands=subcategory.brands.all %}
-                            {% if active_brands %}
-                            <div class="modal-anim-item modal-anim-delay-4">
-                                <h4 class="product-detail-section-title">Available Brands</h4>
-
-                                <div class="product-brands-grid">
-                                    {% for brand in active_brands %}
-                                        {% if brand.is_active %}
-                                        <div class="product-brand-card">
-                                            {% if brand.logo %}
-                                            <div class="product-brand-logo-box">
-                                                <img src="{{ brand.logo.url }}" alt="{{ brand.name }}">
-                                            </div>
-                                            {% else %}
-                                            <div class="brand-initial-avatar">
-                                                {{ brand.name|slice:":1" }}
-                                            </div>
-                                            {% endif %}
-
-                                            <span class="product-brand-title">{{ brand.name }}</span>
-                                        </div>
-                                        {% endif %}
-                                    {% endfor %}
-                                </div>
-                            </div>
-                            {% endif %}
-                        {% endwith %}
 
                     </div>
 
