@@ -1056,6 +1056,13 @@
                             autocomplete="off"
                         >
 
+                        <!-- Render Timestamp Anti-Bot Field -->
+                        <input
+                            type="hidden"
+                            name="form_rendered_at"
+                            value="{{ form_rendered_at }}"
+                        >
+
 
                         <div class="form-row">
 
@@ -1312,7 +1319,7 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     /* ---------------------------------------------------------
-       1. DYNAMIC CONTACT HERO BACKGROUND SLIDESHOW
+1. DYNAMIC CONTACT HERO BACKGROUND SLIDESHOW
     --------------------------------------------------------- */
 
     const bgLayers = document.querySelectorAll(".hero-bg-layer");
@@ -1337,7 +1344,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* ---------------------------------------------------------
-       2. SMOOTH SCROLL FOR ARROW BUTTON
+2. SMOOTH SCROLL FOR ARROW BUTTON
     --------------------------------------------------------- */
 
     const scrollBtn = document.getElementById("scrollDownBtn");
@@ -1368,7 +1375,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* ---------------------------------------------------------
-       3. SCROLL REVEAL OBSERVER
+3. SCROLL REVEAL OBSERVER
     --------------------------------------------------------- */
 
     const revealElements = document.querySelectorAll(".scroll-reveal");
@@ -1416,7 +1423,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 /* ---------------------------------------------------------
-   4. MAP SWITCHING LOGIC
+4. MAP SWITCHING LOGIC
 --------------------------------------------------------- */
 
 function showShowroom() {
@@ -1470,7 +1477,7 @@ function showWarehouse() {
 
 
 /* ---------------------------------------------------------
-   5. CONTACT FORM AJAX SUBMISSION
+5. CONTACT FORM AJAX SUBMISSION
 --------------------------------------------------------- */
 
 async function handleFormSubmit(event) {
@@ -1527,8 +1534,14 @@ async function handleFormSubmit(event) {
 
         } else {
 
+            let errorMsg = data.message;
+
+            if (!errorMsg && data.errors) {
+                errorMsg = Object.values(data.errors).flat().join("\n");
+            }
+
             alert(
-                data.message ||
+                errorMsg ||
                 "Something went wrong. Please try again."
             );
         }
