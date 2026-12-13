@@ -32,6 +32,8 @@ urlpatterns = [
         name="contact"
     ),
 
+    path("supplier-einvoice/", views.supplier_einvoice, name="supplier_einvoice"),
+
 ]
 
 

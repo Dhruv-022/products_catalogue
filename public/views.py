@@ -133,3 +133,35 @@ def contact(request):
         "public/contact.html",
         {"form": ContactForm(), "form_rendered_at": time.time()},
     )
+
+def supplier_einvoice(request):
+    if request.method == "POST":
+        client_ip = get_client_ip(request)
+        cache_key = f"supplier_einvoice_rl_{client_ip}"
+        attempts = cache.get(cache_key, 0)
+
+        if attempts >= 5:
+            logger.warning(f"Rate limit exceeded on supplier e-invoice form from IP: {client_ip}")
+            return JsonResponse(
+                {"status": "error", "message": "Too many submissions. Please try again in 10 minutes."},
+                status=429,
+            )
+
+        # Honeypot check
+        if request.POST.get("leave_blank_hp"):
+            return JsonResponse({"status": "success", "reference_id": "SUP-2026-0000"})
+
+        cache.set(cache_key, attempts + 1, timeout=600)
+
+        # Temporary response until SupplierRegistration model & Brevo email are wired
+        return JsonResponse({
+            "status": "success",
+            "reference_id": "SUP-2026-TEST",
+            "message": "Supplier details received.",
+        })
+
+    return render(
+        request,
+        "public/supplier_einvoice.html",
+        {"form_rendered_at": time.time()},
+    )

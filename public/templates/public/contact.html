@@ -377,6 +377,76 @@
     padding: 70px 0 100px;
 }
 
+/* Supplier Portal Banner Button */
+.supplier-portal-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: var(--card-surface);
+    border: 1px solid var(--brand-border-wrapper);
+    border-radius: 18px;
+    padding: 18px 24px;
+    margin-bottom: 32px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+}
+
+.supplier-portal-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.supplier-portal-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--accent-cyan);
+    font-weight: 800;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.supplier-portal-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.supplier-portal-desc {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+}
+
+.supplier-portal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    background: #03122d;
+    color: #00e5ff;
+    border: 1px solid rgba(0, 229, 255, 0.4);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(3, 18, 45, 0.2);
+    transition: all 0.25s ease;
+}
+
+.supplier-portal-btn:hover {
+    background: var(--accent-cyan);
+    border-color: var(--accent-cyan);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px var(--accent-cyan-shadow);
+}
+
 .contact-lower-section {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1004,6 +1074,29 @@
     ====================================================== -->
 
     <main class="contact-main" id="formAndMapSection">
+
+
+        <!-- =================================================
+             SUPPLIER E-INVOICING PORTAL BUTTON
+        ================================================== -->
+
+        <div class="supplier-portal-bar scroll-reveal">
+            <div class="supplier-portal-info">
+                <span class="supplier-portal-icon">⚡</span>
+                <div>
+                    <div class="supplier-portal-title">
+                        Are you a Supplier to Al Baraq?
+                    </div>
+                    <div class="supplier-portal-desc">
+                        Complete your mandatory UAE E-Invoicing &amp; tax registration details (Form SUP-01).
+                    </div>
+                </div>
+            </div>
+
+            <a href="{% url 'public:supplier_einvoice' %}" class="supplier-portal-btn">
+                Supplier E-Invoicing Portal ↗
+            </a>
+        </div>
 
 
         <!-- =================================================

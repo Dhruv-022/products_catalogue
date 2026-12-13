@@ -1,0 +1,1415 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}
+    Supplier E-Invoicing Registration (Form SUP-01) | Al Baraq
+{% endblock %}
+
+{% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --page-bg: #f8fafc;
+    --hero-bg: #03122d;
+    --hero-overlay-grad: linear-gradient(90deg, rgba(3, 18, 45, 0.92) 0%, rgba(5, 28, 62, 0.80) 55%, rgba(5, 28, 62, 0.55) 100%);
+    --card-surface: #ffffff;
+    --card-inner-bg: #f8fafc;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-body: #64748b;
+    --accent-cyan: #2563eb;
+    --accent-cyan-shadow: rgba(37, 99, 235, 0.22);
+    --brand-border: #e2e8f0;
+    --input-bg: #f8fafc;
+    --input-border: #cbd5e1;
+    --danger-red: #dc2626;
+    --success-green: #10b981;
+    --conic-glow: conic-gradient(transparent, rgba(37, 99, 235, 0.25), #2563eb, #3b82f6, #0284c7, transparent 45%);
+}
+
+.supplier-page {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background: var(--page-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+/* =========================================================
+   HERO SECTION (MATCHING AL BARAQ THEME)
+========================================================= */
+.supplier-hero {
+    position: relative;
+    padding: 120px 0 65px;
+    background-color: var(--hero-bg);
+    background-image: url('{% static "public/images/contact-hero.jpg" %}');
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.supplier-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--hero-overlay-grad);
+    z-index: 1;
+}
+
+.supplier-hero-inner {
+    position: relative;
+    z-index: 2;
+    width: min(1240px, 90%);
+    margin: 0 auto;
+}
+
+.hero-top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.back-link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 30px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    color: #00e5ff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    backdrop-filter: blur(10px);
+    transition: all 0.25s ease;
+}
+
+.back-link-pill:hover {
+    background: rgba(0, 229, 255, 0.18);
+    color: #ffffff;
+}
+
+.hero-company-wrapper {
+    display: inline-flex;
+    position: relative;
+    padding: 2px;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+}
+
+.hero-company-wrapper::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(transparent, rgba(0, 229, 255, 0.25), #00e5ff, #3b82f6, transparent 35%);
+    animation: rotateBorderGlow 3.5s linear infinite;
+}
+
+@keyframes rotateBorderGlow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.hero-company {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px;
+    border-radius: 30px;
+    background: rgba(11, 19, 38, 0.94);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.hero-company-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00e5ff;
+    box-shadow: 0 0 12px #00e5ff;
+}
+
+.supplier-hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(32px, 4vw, 50px);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    color: #ffffff;
+}
+
+.supplier-hero h1 .highlight {
+    color: #00e5ff;
+    text-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+}
+
+.hero-mandate-box {
+    margin-top: 22px;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 229, 255, 0.28);
+    border-radius: 18px;
+    padding: 22px 26px;
+    color: #e2e8f0;
+}
+
+.hero-entity-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.hero-entity-meta strong {
+    color: #ffffff;
+}
+
+.hero-mandate-box p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #cbd5e1;
+}
+
+/* =========================================================
+   STICKY PROGRESS & SECTION NAV BAR
+========================================================= */
+.sticky-tracker-bar {
+    position: sticky;
+    top: 72px; /* Adjust if your navbar height differs */
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--brand-border);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+.sticky-tracker-inner {
+    width: min(1240px, 90%);
+    margin: 0 auto;
+    padding: 12px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.section-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.section-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: 10px;
+    background: var(--card-inner-bg);
+    border: 1px solid var(--brand-border);
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.section-pill:hover,
+.section-pill.active {
+    border-color: var(--accent-cyan);
+    background: rgba(37, 99, 235, 0.08);
+    color: var(--accent-cyan);
+}
+
+.section-pill .pill-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--accent-cyan);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.progress-counter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px;
+    border-radius: 10px;
+    background: #03122d;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.progress-counter-badge span {
+    color: #00e5ff;
+    font-weight: 800;
+}
+
+/* =========================================================
+   MAIN FORM CONTAINER & CARDS
+========================================================= */
+.supplier-main {
+    width: min(1240px, 90%);
+    margin: 0 auto;
+    padding: 40px 0 90px;
+}
+
+.checklist-banner {
+    background: #ffffff;
+    border: 1px solid #bfdbfe;
+    border-left: 5px solid var(--accent-cyan);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+.checklist-banner h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.checklist-banner p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+}
+
+.upload-quota-pill {
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: var(--card-inner-bg);
+    border: 1px solid var(--brand-border);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.form-section-card {
+    background: var(--card-surface);
+    border: 1px solid var(--brand-border);
+    border-radius: 22px;
+    padding: 34px 38px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+    scroll-margin-top: 150px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-section-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 12px 32px rgba(37, 99, 235, 0.07);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--brand-border);
+}
+
+.section-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #03122d;
+    color: #00e5ff;
+    font-size: 16px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.section-header h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+}
+
+/* =========================================================
+   FORM GRID, INPUTS, RADIO PILLS & FILE DROPZONES
+========================================================= */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.field-group.full-span {
+    grid-column: 1 / -1;
+}
+
+.field-group label.field-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 7px;
+}
+
+.req-star {
+    color: var(--danger-red);
+    margin-left: 2px;
+}
+
+.opt-tag {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-body);
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-left: 6px;
+}
+
+.field-hint {
+    font-size: 12px;
+    color: var(--text-body);
+    margin-top: 6px;
+    line-height: 1.45;
+}
+
+.field-error {
+    display: none;
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--danger-red);
+    margin-top: 6px;
+}
+
+.field-group.has-error .field-error {
+    display: block;
+}
+
+.field-group.has-error input,
+.field-group.has-error select {
+    border-color: var(--danger-red);
+    background: #fef2f2;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+select {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    width: 100%;
+    height: 48px;
+    box-sizing: border-box;
+    border: 1px solid var(--input-border);
+    border-radius: 12px;
+    background: var(--input-bg);
+    color: var(--text-primary);
+    padding: 0 15px;
+    font-size: 14px;
+    font-weight: 500;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--accent-cyan);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px var(--accent-cyan-shadow);
+}
+
+input:disabled,
+select:disabled {
+    background: #e2e8f0;
+    color: #94a3b8;
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+/* Radio Pill Selectors */
+.radio-pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.radio-pill {
+    position: relative;
+    cursor: pointer;
+}
+
+.radio-pill input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.radio-pill span {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 16px;
+    border-radius: 11px;
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--text-secondary);
+    font-size: 13.5px;
+    font-weight: 650;
+    transition: all 0.2s ease;
+}
+
+.radio-pill input:checked + span {
+    border-color: var(--accent-cyan);
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--accent-cyan);
+    box-shadow: 0 0 0 1px var(--accent-cyan);
+}
+
+/* Peppol Prefixed Input */
+.peppol-input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--input-border);
+    border-radius: 12px;
+    background: var(--input-bg);
+    overflow: hidden;
+    height: 48px;
+}
+
+.peppol-prefix {
+    padding: 0 14px;
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    background: #e2e8f0;
+    color: var(--text-primary);
+    font-weight: 800;
+    font-size: 14px;
+    border-right: 1px solid var(--input-border);
+    user-select: none;
+}
+
+.peppol-input-wrapper input {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    height: 100%;
+}
+
+.inline-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.inline-checkbox input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--accent-cyan);
+    cursor: pointer;
+}
+
+/* File Upload Dropboxes */
+.file-upload-box {
+    border: 1.5px dashed #94a3b8;
+    border-radius: 14px;
+    background: var(--card-inner-bg);
+    padding: 16px;
+    transition: all 0.2s ease;
+}
+
+.file-upload-box:hover {
+    border-color: var(--accent-cyan);
+    background: rgba(37, 99, 235, 0.03);
+}
+
+.file-upload-box input[type="file"] {
+    width: 100%;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.file-meta-status {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-body);
+}
+
+/* Declaration Box */
+.declaration-box {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+
+.submit-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--brand-border);
+}
+
+.btn-submit-supplier {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    padding: 15px 34px;
+    border-radius: 12px;
+    border: none;
+    background: var(--accent-cyan);
+    color: #ffffff;
+    font-size: 15.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 20px var(--accent-cyan-shadow);
+    transition: all 0.25s ease;
+}
+
+.btn-submit-supplier:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.btn-submit-supplier:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+/* Success Modal / Banner */
+#submissionSuccessCard {
+    display: none;
+    background: #ecfdf5;
+    border: 1.5px solid #10b981;
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 28px;
+}
+
+#submissionSuccessCard.active {
+    display: block;
+}
+
+.ref-badge {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: #03122d;
+    color: #00e5ff;
+    font-family: monospace;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.honeypot-field {
+    display: none !important;
+}
+
+.hidden-field {
+    display: none !important;
+}
+
+@media (max-width: 820px) {
+    .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+    }
+    .form-section-card {
+        padding: 24px 20px;
+    }
+    .sticky-tracker-bar {
+        position: static;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="supplier-page">
+
+    <!-- =====================================================
+         HERO HEADER
+    ====================================================== -->
+    <section class="supplier-hero">
+        <div class="supplier-hero-inner">
+
+            <div class="hero-top-nav">
+                <div class="hero-company-wrapper">
+                    <div class="hero-company">
+                        <span class="hero-company-dot"></span>
+                        AL BARAQ ELECT. WARE TR. · FORM SUP-01
+                    </div>
+                </div>
+
+                <a href="{% url 'public:contact' %}" class="back-link-pill">
+                    ← Back to Contact Page
+                </a>
+            </div>
+
+            <h1>
+                Supplier <span class="highlight">Details Form.</span>
+            </h1>
+
+            <div class="hero-mandate-box">
+                <div class="hero-entity-meta">
+                    <span><strong>Entity:</strong> Al Baraq Elect. Ware Tr.</span>
+                    <span><strong>Address:</strong> Shop No. 14 &amp; 15, Hafida Ibrahim St., Al Ghuwair, Sharjah, UAE</span>
+                    <span><strong>VAT TRN:</strong> 100XXXXXXXXXXXX</span>
+                    <span><strong>Peppol ID:</strong> 0235:XXXXXXXXXX</span>
+                </div>
+                <p>
+                    <strong>For UAE E-Invoicing from 1 January 2027:</strong> Your invoices to us must come through the UAE e-invoicing system and must match our records before we can pay them. Complete the required fields marked <span style="color:#ff6b6b; font-weight:800;">*</span>. Email, contact details, bank details, IBAN, TRN certificate and trade licence are required. Overseas suppliers: select <em>“Overseas”</em> and leave TRN, TIN and Peppol ID blank.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================
+         STICKY SECTION NAV & REQUIRED FIELD TRACKER
+    ====================================================== -->
+    <div class="sticky-tracker-bar">
+        <div class="sticky-tracker-inner">
+            <nav class="section-pills" aria-label="Form sections">
+                <a href="#secA" class="section-pill"><span class="pill-letter">A</span> Your Business</a>
+                <a href="#secB" class="section-pill"><span class="pill-letter">B</span> Tax Registration</a>
+                <a href="#secC" class="section-pill"><span class="pill-letter">C</span> Registered Address</a>
+                <a href="#secD" class="section-pill"><span class="pill-letter">D</span> E-Invoicing &amp; Bank</a>
+                <a href="#secE" class="section-pill"><span class="pill-letter">E</span> Confirmation</a>
+            </nav>
+
+            <div class="progress-counter-badge">
+                <span id="completedCount">0</span> / <span id="totalRequiredCount">0</span> required fields completed
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         MAIN FORM AREA
+    ====================================================== -->
+    <main class="supplier-main">
+
+        <!-- BEFORE YOU BEGIN BANNER -->
+        <div class="checklist-banner">
+            <div>
+                <h3>Before you begin</h3>
+                <p>
+                    Have your registration, tax, contact and bank details ready. Upload your <strong>TRN certificate</strong> and <strong>trade licence</strong>. The bank letter / cancelled cheque and signed company-stamped confirmation are optional.
+                </p>
+            </div>
+            <div class="upload-quota-pill">
+                PDF, JPG or PNG · Max 2 MB/file · <span id="totalUploadSizeText">0.00</span> / 6.00 MB total
+            </div>
+        </div>
+
+        <!-- POST-SUBMISSION CONFIRMATION CARD -->
+        <div id="submissionSuccessCard">
+            <h3 style="margin:0 0 8px; color:#065f46; font-size:20px; font-weight:800;">
+                ✓ Supplier Information Saved Successfully
+            </h3>
+            <p style="margin:0; color:#047857; font-size:14.5px; line-height:1.6;">
+                Thank you. Your e-invoicing and payment records have been submitted to Al Baraq Elect. Ware Tr. Please save your reference number below for future updates:
+            </p>
+            <div class="ref-badge" id="submissionRefCode">SUP-2026-0001</div>
+        </div>
+
+        <form id="supplierEinvoiceForm" action="{% url 'public:supplier_einvoice' %}" method="POST" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+
+            <!-- Anti-Spam Honeypot & Timestamp -->
+            <input type="text" name="leave_blank_hp" class="honeypot-field" tabindex="-1" autocomplete="off">
+            <input type="hidden" name="form_rendered_at" value="{{ form_rendered_at }}">
+
+            <!-- =================================================
+                 SECTION A: YOUR BUSINESS
+            ================================================== -->
+            <section class="form-section-card" id="secA">
+                <div class="section-header">
+                    <span class="section-badge">A</span>
+                    <h2>Your Business</h2>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field-group full-span">
+                        <label class="field-label" for="legal_name">Legal name <span class="req-star">*</span></label>
+                        <input type="text" id="legal_name" name="legal_name" placeholder="Enter exact registered company name" data-req="true" required>
+                        <div class="field-hint">Exactly as shown on your TRN certificate or trade licence.</div>
+                        <div class="field-error">Legal name is required.</div>
+                    </div>
+
+                    <div class="field-group full-span">
+                        <label class="field-label">Registration document <span class="req-star">*</span></label>
+                        <div class="radio-pill-group">
+                            <label class="radio-pill"><input type="radio" name="registration_doc" value="Trade licence" checked><span>Trade licence</span></label>
+                            <label class="radio-pill"><input type="radio" name="registration_doc" value="Emirates ID"><span>Emirates ID</span></label>
+                            <label class="radio-pill"><input type="radio" name="registration_doc" value="Passport"><span>Passport</span></label>
+                            <label class="radio-pill"><input type="radio" name="registration_doc" value="Government decree"><span>Government decree</span></label>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="document_number">Document number <span class="req-star">*</span></label>
+                        <input type="text" id="document_number" name="document_number" placeholder="e.g., 123456" data-req="true" required>
+                        <div class="field-hint">Enter the number shown on your registration document.</div>
+                        <div class="field-error">Document number is required.</div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="issuing_authority">Issuing authority <span class="req-star">*</span></label>
+                        <select id="issuing_authority" name="issuing_authority" data-req="true" required>
+                            <option value="">Select issuing authority</option>
+                            <optgroup label="Mainland Authorities">
+                                <option value="Abu Dhabi Department of Economic Development (ADDED)">Abu Dhabi Department of Economic Development (ADDED)</option>
+                                <option value="Dubai Department of Economy and Tourism (DET)">Dubai Department of Economy and Tourism (DET)</option>
+                                <option value="Sharjah Economic Development Department (SEDD)">Sharjah Economic Development Department (SEDD)</option>
+                                <option value="Ajman Department of Economic Development">Ajman Department of Economic Development</option>
+                                <option value="Umm Al Quwain Department of Economic Development">Umm Al Quwain Department of Economic Development</option>
+                                <option value="Ras Al Khaimah Department of Economic Development">Ras Al Khaimah Department of Economic Development</option>
+                                <option value="Fujairah Municipality">Fujairah Municipality</option>
+                                <option value="Dibba Al Fujairah Municipality">Dibba Al Fujairah Municipality</option>
+                            </optgroup>
+                            <optgroup label="Free Zones & Financial Centres">
+                                <option value="Abu Dhabi Global Market (ADGM)">Abu Dhabi Global Market (ADGM)</option>
+                                <option value="Abu Dhabi Airports Free Zone (ADAFZ)">Abu Dhabi Airports Free Zone (ADAFZ)</option>
+                                <option value="Khalifa Economic Zones Abu Dhabi (KEZAD / KIZAD)">Khalifa Economic Zones Abu Dhabi (KEZAD / KIZAD)</option>
+                                <option value="Masdar City Free Zone">Masdar City Free Zone</option>
+                                <option value="Media Zone Authority - twofour54">Media Zone Authority - twofour54</option>
+                                <option value="Dubai Development Authority (DDA)">Dubai Development Authority (DDA)</option>
+                                <option value="Dubai International Financial Centre (DIFC)">Dubai International Financial Centre (DIFC)</option>
+                                <option value="Dubai Multi Commodities Centre (DMCC)">Dubai Multi Commodities Centre (DMCC)</option>
+                                <option value="Jebel Ali Free Zone Authority (JAFZA)">Jebel Ali Free Zone Authority (JAFZA)</option>
+                                <option value="Dubai Airport Free Zone (DAFZ)">Dubai Airport Free Zone (DAFZ)</option>
+                                <option value="Dubai Silicon Oasis Authority">Dubai Silicon Oasis Authority</option>
+                                <option value="Dubai Integrated Economic Zones Authority (DIEZ)">Dubai Integrated Economic Zones Authority (DIEZ)</option>
+                                <option value="Dubai CommerCity">Dubai CommerCity</option>
+                                <option value="Dubai Maritime City Authority">Dubai Maritime City Authority</option>
+                                <option value="Department of Planning and Development - Trakhees">Department of Planning and Development - Trakhees</option>
+                                <option value="Dubai Healthcare City Authority">Dubai Healthcare City Authority</option>
+                                <option value="Meydan Free Zone">Meydan Free Zone</option>
+                                <option value="Dubai South">Dubai South</option>
+                                <option value="Dubai World Trade Centre Authority">Dubai World Trade Centre Authority</option>
+                                <option value="International Humanitarian City Authority">International Humanitarian City Authority</option>
+                                <option value="Sharjah Airport International Free Zone (SAIF Zone)">Sharjah Airport International Free Zone (SAIF Zone)</option>
+                                <option value="Hamriyah Free Zone Authority">Hamriyah Free Zone Authority</option>
+                                <option value="Sharjah Publishing City Free Zone">Sharjah Publishing City Free Zone</option>
+                                <option value="Sharjah Research Technology and Innovation Park (SRTIP)">Sharjah Research Technology and Innovation Park (SRTIP)</option>
+                                <option value="Sharjah Media City (Shams)">Sharjah Media City (Shams)</option>
+                                <option value="Ajman Free Zone">Ajman Free Zone</option>
+                                <option value="Ajman Media City Free Zone">Ajman Media City Free Zone</option>
+                                <option value="Umm Al Quwain Free Trade Zone">Umm Al Quwain Free Trade Zone</option>
+                                <option value="Ras Al Khaimah Economic Zone (RAKEZ)">Ras Al Khaimah Economic Zone (RAKEZ)</option>
+                                <option value="RAK Maritime City">RAK Maritime City</option>
+                                <option value="RAK International Corporate Centre (RAK ICC)">RAK International Corporate Centre (RAK ICC)</option>
+                                <option value="Fujairah Free Zone Authority">Fujairah Free Zone Authority</option>
+                                <option value="Fujairah Creative City">Fujairah Creative City</option>
+                            </optgroup>
+                            <optgroup label="Federal & Other">
+                                <option value="Ministry of Economy and Tourism">Ministry of Economy and Tourism</option>
+                                <option value="Federal Authority for Identity, Citizenship, Customs and Port Security (ICP)">Federal Authority for Identity, Citizenship, Customs and Port Security (ICP)</option>
+                                <option value="Other">Other — specify</option>
+                            </optgroup>
+                        </select>
+                        <div class="field-hint">For an unlisted or overseas issuer, select Other.</div>
+                        <div class="field-error">Please select an issuing authority.</div>
+                    </div>
+
+                    <div class="field-group full-span hidden-field" id="otherAuthorityGroup">
+                        <label class="field-label" for="other_issuing_authority">Other issuing authority <span class="req-star">*</span></label>
+                        <input type="text" id="other_issuing_authority" name="other_issuing_authority" placeholder="Specify issuing authority">
+                        <div class="field-error">Please specify the issuing authority.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================
+                 SECTION B: TAX REGISTRATION
+            ================================================== -->
+            <section class="form-section-card" id="secB">
+                <div class="section-header">
+                    <span class="section-badge">B</span>
+                    <h2>Tax Registration</h2>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field-group full-span">
+                        <label class="field-label">VAT status <span class="req-star">*</span></label>
+                        <div class="radio-pill-group">
+                            <label class="radio-pill"><input type="radio" name="vat_status" value="Registered" checked><span>Registered</span></label>
+                            <label class="radio-pill"><input type="radio" name="vat_status" value="VAT group member"><span>VAT group member</span></label>
+                            <label class="radio-pill"><input type="radio" name="vat_status" value="Not registered"><span>Not registered</span></label>
+                            <label class="radio-pill"><input type="radio" name="vat_status" value="Overseas"><span>Overseas</span></label>
+                        </div>
+                    </div>
+
+                    <div class="field-group" id="trnGroup">
+                        <label class="field-label" for="vat_trn">VAT TRN <span class="req-star" id="trnStar">*</span></label>
+                        <input type="text" id="vat_trn" name="vat_trn" maxlength="15" inputmode="numeric" placeholder="15-digit UAE TRN" data-req="true" required>
+                        <div class="field-hint">15 digits. In a VAT group, write the group TRN. Overseas/unregistered: leave blank.</div>
+                        <div class="field-error">Enter a valid 15-digit numeric VAT TRN.</div>
+                    </div>
+
+                    <div class="field-group" id="tinGroup">
+                        <label class="field-label" for="tin">TIN <span class="req-star" id="tinStar">*</span></label>
+                        <input type="text" id="tin" name="tin" maxlength="10" inputmode="numeric" placeholder="First 10 digits of your own TRN" data-req="true" required>
+                        <div class="field-hint">First 10 digits of your own TRN — not the VAT group's.</div>
+                        <div class="field-error">Enter a valid 10-digit numeric TIN.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================
+                 SECTION C: REGISTERED ADDRESS
+            ================================================== -->
+            <section class="form-section-card" id="secC">
+                <div class="section-header">
+                    <span class="section-badge">C</span>
+                    <h2>Registered Address</h2>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field-group">
+                        <label class="field-label" for="street_address">Building / shop no. and street <span class="req-star">*</span></label>
+                        <input type="text" id="street_address" name="street_address" placeholder="e.g., Shop No. 14, Industrial Area 12" data-req="true" required>
+                        <div class="field-error">Building and street address is required.</div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="area_city">Area and city <span class="req-star">*</span></label>
+                        <input type="text" id="area_city" name="area_city" placeholder="e.g., Al Ghuwair, Sharjah" data-req="true" required>
+                        <div class="field-error">Area and city is required.</div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label">Country <span class="req-star">*</span></label>
+                        <div class="radio-pill-group">
+                            <label class="radio-pill"><input type="radio" name="country" value="United Arab Emirates" checked><span>United Arab Emirates</span></label>
+                            <label class="radio-pill"><input type="radio" name="country" value="Other"><span>Other</span></label>
+                        </div>
+                    </div>
+
+                    <div class="field-group" id="emirateGroup">
+                        <label class="field-label" for="emirate">Emirate <span class="req-star">*</span></label>
+                        <select id="emirate" name="emirate" data-req="true" required>
+                            <option value="">Select Emirate</option>
+                            <option value="Abu Dhabi">Abu Dhabi</option>
+                            <option value="Dubai">Dubai</option>
+                            <option value="Sharjah">Sharjah</option>
+                            <option value="Ajman">Ajman</option>
+                            <option value="Umm Al Quwain">Umm Al Quwain</option>
+                            <option value="Ras Al Khaimah">Ras Al Khaimah</option>
+                            <option value="Fujairah">Fujairah</option>
+                        </select>
+                        <div class="field-error">Please select an Emirate.</div>
+                    </div>
+
+                    <div class="field-group hidden-field" id="otherCountryGroup">
+                        <label class="field-label" for="other_country">Other country <span class="req-star">*</span></label>
+                        <input type="text" id="other_country" name="other_country" placeholder="Enter country name">
+                        <div class="field-error">Country name is required.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================
+                 SECTION D: E-INVOICING, PAYMENT & CONTACT
+            ================================================== -->
+            <section class="form-section-card" id="secD">
+                <div class="section-header">
+                    <span class="section-badge">D</span>
+                    <h2>E-Invoicing, Payment &amp; Contact</h2>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field-group">
+                        <label class="field-label" for="peppol_id">Peppol ID <span class="req-star" id="peppolStar">*</span></label>
+                        <div class="peppol-input-wrapper">
+                            <span class="peppol-prefix">0235 :</span>
+                            <input type="text" id="peppol_id" name="peppol_id" maxlength="10" inputmode="numeric" placeholder="10 digits after 0235" data-req="true" required>
+                        </div>
+                        <label class="inline-checkbox">
+                            <input type="checkbox" id="peppol_not_received" name="peppol_not_received">
+                            Not received yet
+                        </label>
+                        <div class="field-hint">Given by your ASP — normally 0235 + your TIN. Overseas suppliers: leave blank.</div>
+                        <div class="field-error">Enter 10 digits or check "Not received yet".</div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="invoice_email">Email for invoices and payment advice <span class="req-star">*</span></label>
+                        <input type="email" id="invoice_email" name="invoice_email" placeholder="accounts@yourcompany.com" data-req="true" required>
+                        <div class="field-error">Enter a valid accounts email address.</div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="contact_name">Contact name <span class="req-star">*</span></label>
+                        <input type="text" id="contact_name" name="contact_name" placeholder="Full name of accounts/sales contact" data-req="true" required>
+                        <div class="field-error">Contact name is required.</div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="contact_mobile">Contact mobile <span class="req-star">*</span></label>
+                        <input type="tel" id="contact_mobile" name="contact_mobile" placeholder="+971 50 000 0000" data-req="true" required>
+                        <div class="field-hint">Include the country code (e.g., +971).</div>
+                        <div class="field-error">Contact mobile with country code is required.</div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="bank_name">Bank name <span class="req-star">*</span></label>
+                        <input type="text" id="bank_name" name="bank_name" placeholder="e.g., Emirates NBD / ADCB / FAB" data-req="true" required>
+                        <div class="field-error">Bank name is required.</div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="account_name">Account name <span class="req-star">*</span></label>
+                        <input type="text" id="account_name" name="account_name" placeholder="Beneficiary account name" data-req="true" required>
+                        <div class="field-hint">Account name must match your legal name.</div>
+                        <div class="field-error">Account name is required.</div>
+                    </div>
+
+                    <div class="field-group full-span">
+                        <label class="field-label" for="iban">IBAN <span class="req-star">*</span></label>
+                        <input type="text" id="iban" name="iban" maxlength="34" placeholder="AE00 0000 0000 0000 0000 000" style="text-transform: uppercase;" data-req="true" required>
+                        <div class="field-hint">UAE IBANs start with <strong>AE</strong> and contain <strong>23 characters</strong>.</div>
+                        <div class="field-error">Enter a valid IBAN (UAE IBANs must start with AE and be 23 characters).</div>
+                    </div>
+
+                    <!-- FILE UPLOADS -->
+                    <div class="field-group" id="trnFileGroup">
+                        <label class="field-label" for="trn_certificate">TRN certificate <span class="req-star" id="trnFileStar">*</span></label>
+                        <div class="file-upload-box">
+                            <input type="file" id="trn_certificate" name="trn_certificate" accept=".pdf,.jpg,.jpeg,.png" data-req="true" required>
+                            <div class="file-meta-status">PDF, JPG or PNG · Max 2 MB</div>
+                        </div>
+                        <div class="field-error">TRN certificate is required (max 2 MB, PDF/JPG/PNG).</div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="trade_licence">Trade licence <span class="req-star">*</span></label>
+                        <div class="file-upload-box">
+                            <input type="file" id="trade_licence" name="trade_licence" accept=".pdf,.jpg,.jpeg,.png" data-req="true" required>
+                            <div class="file-meta-status">PDF, JPG or PNG · Max 2 MB</div>
+                        </div>
+                        <div class="field-error">Trade licence is required (max 2 MB, PDF/JPG/PNG).</div>
+                    </div>
+
+                    <div class="field-group full-span">
+                        <label class="field-label" for="bank_letter">Bank letter / cancelled cheque <span class="opt-tag">Optional</span></label>
+                        <div class="file-upload-box">
+                            <input type="file" id="bank_letter" name="bank_letter" accept=".pdf,.jpg,.jpeg,.png">
+                            <div class="file-meta-status">PDF, JPG or PNG · Max 2 MB</div>
+                        </div>
+                        <div class="field-error">File must be PDF, JPG, or PNG under 2 MB.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================
+                 SECTION E: CONFIRMATION
+            ================================================== -->
+            <section class="form-section-card" id="secE">
+                <div class="section-header">
+                    <span class="section-badge">E</span>
+                    <h2>Confirmation</h2>
+                </div>
+
+                <div class="declaration-box">
+                    <strong>Declaration <span class="req-star">*</span>:</strong> We confirm the details above are correct, the bank account belongs to the company named above, and we will tell <strong>Al Baraq Elect. Ware Tr.</strong> in writing before any change.
+                </div>
+
+                <div class="grid-3">
+                    <div class="field-group">
+                        <label class="field-label" for="signatory_name">Name <span class="req-star">*</span></label>
+                        <input type="text" id="signatory_name" name="signatory_name" placeholder="Authorized signatory name" data-req="true" required>
+                        <div class="field-error">Signatory name is required.</div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="signatory_position">Position <span class="req-star">*</span></label>
+                        <input type="text" id="signatory_position" name="signatory_position" placeholder="e.g., Finance Manager / Director" data-req="true" required>
+                        <div class="field-error">Position is required.</div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="signatory_date">Date <span class="req-star">*</span></label>
+                        <input type="date" id="signatory_date" name="signatory_date" data-req="true" required>
+                        <div class="field-error">Date is required.</div>
+                    </div>
+
+                    <div class="field-group full-span">
+                        <label class="field-label" for="signed_confirmation">Signature and company stamp <span class="opt-tag">Optional</span></label>
+                        <div class="file-upload-box">
+                            <input type="file" id="signed_confirmation" name="signed_confirmation" accept=".pdf,.jpg,.jpeg,.png">
+                            <div class="file-meta-status">Upload a signed and company-stamped confirmation as PDF, JPG, or PNG (Max 2 MB).</div>
+                        </div>
+                        <div class="field-error">File must be PDF, JPG, or PNG under 2 MB.</div>
+                    </div>
+                </div>
+
+                <div class="field-group" style="margin-top: 18px;">
+                    <label class="inline-checkbox" style="font-size: 14px; color: var(--text-primary);">
+                        <input type="checkbox" id="declaration_confirm" name="declaration_confirm" data-req="true" required>
+                        <span>I confirm the declaration above and that I am authorised to submit these details. <span class="req-star">*</span></span>
+                    </label>
+                    <div class="field-error">You must confirm the declaration before submitting.</div>
+                </div>
+
+                <div class="submit-bar">
+                    <div style="font-size: 13px; color: var(--text-body);">
+                        Fields marked <span class="req-star">*</span> are required. Uploaded documents are stored privately.
+                    </div>
+                    <button type="submit" class="btn-submit-supplier" id="submitSupplierBtn">
+                        Submit Information
+                    </button>
+                </div>
+            </section>
+
+        </form>
+    </main>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("supplierEinvoiceForm");
+    const completedCountEl = document.getElementById("completedCount");
+    const totalRequiredCountEl = document.getElementById("totalRequiredCount");
+    const totalUploadSizeText = document.getElementById("totalUploadSizeText");
+
+    // Set default today's date
+    const dateInput = document.getElementById("signatory_date");
+    if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().split("T")[0];
+    }
+
+    // 1. Conditional Issuing Authority ("Other")
+    const issuingSelect = document.getElementById("issuing_authority");
+    const otherAuthGroup = document.getElementById("otherAuthorityGroup");
+    const otherAuthInput = document.getElementById("other_issuing_authority");
+
+    issuingSelect.addEventListener("change", function () {
+        if (this.value === "Other") {
+            otherAuthGroup.classList.remove("hidden-field");
+            otherAuthInput.setAttribute("required", "required");
+            otherAuthInput.dataset.req = "true";
+        } else {
+            otherAuthGroup.classList.add("hidden-field");
+            otherAuthInput.removeAttribute("required");
+            delete otherAuthInput.dataset.req;
+            otherAuthInput.value = "";
+        }
+        updateProgress();
+    });
+
+    // 2. Conditional Country ("United Arab Emirates" vs "Other")
+    const countryRadios = document.querySelectorAll('input[name="country"]');
+    const emirateGroup = document.getElementById("emirateGroup");
+    const emirateSelect = document.getElementById("emirate");
+    const otherCountryGroup = document.getElementById("otherCountryGroup");
+    const otherCountryInput = document.getElementById("other_country");
+
+    countryRadios.forEach(radio => {
+        radio.addEventListener("change", function () {
+            if (this.value === "Other") {
+                emirateGroup.classList.add("hidden-field");
+                emirateSelect.removeAttribute("required");
+                delete emirateSelect.dataset.req;
+
+                otherCountryGroup.classList.remove("hidden-field");
+                otherCountryInput.setAttribute("required", "required");
+                otherCountryInput.dataset.req = "true";
+            } else {
+                emirateGroup.classList.remove("hidden-field");
+                emirateSelect.setAttribute("required", "required");
+                emirateSelect.dataset.req = "true";
+
+                otherCountryGroup.classList.add("hidden-field");
+                otherCountryInput.removeAttribute("required");
+                delete otherCountryInput.dataset.req;
+                otherCountryInput.value = "";
+            }
+            updateProgress();
+        });
+    });
+
+    // 3. Conditional VAT Status & Peppol ID
+    const vatRadios = document.querySelectorAll('input[name="vat_status"]');
+    const vatTrnInput = document.getElementById("vat_trn");
+    const tinInput = document.getElementById("tin");
+    const peppolInput = document.getElementById("peppol_id");
+    const peppolNotReceived = document.getElementById("peppol_not_received");
+    const trnCertInput = document.getElementById("trn_certificate");
+
+    function handleTaxAndPeppolState() {
+        const vatStatus = document.querySelector('input[name="vat_status"]:checked').value;
+        const isExempt = (vatStatus === "Overseas" || vatStatus === "Not registered");
+        const isOverseas = (vatStatus === "Overseas");
+
+        // TRN, TIN, and TRN Certificate
+        [vatTrnInput, tinInput].forEach(inp => {
+            if (isExempt) {
+                inp.value = "";
+                inp.disabled = true;
+                inp.removeAttribute("required");
+                delete inp.dataset.req;
+            } else {
+                inp.disabled = false;
+                inp.setAttribute("required", "required");
+                inp.dataset.req = "true";
+            }
+        });
+
+        if (isExempt) {
+            trnCertInput.removeAttribute("required");
+            delete trnCertInput.dataset.req;
+            document.getElementById("trnFileStar").style.display = "none";
+            document.getElementById("trnStar").style.display = "none";
+            document.getElementById("tinStar").style.display = "none";
+        } else {
+            trnCertInput.setAttribute("required", "required");
+            trnCertInput.dataset.req = "true";
+            document.getElementById("trnFileStar").style.display = "inline";
+            document.getElementById("trnStar").style.display = "inline";
+            document.getElementById("tinStar").style.display = "inline";
+        }
+
+        // Peppol ID
+        if (isOverseas || peppolNotReceived.checked) {
+            peppolInput.value = "";
+            peppolInput.disabled = true;
+            peppolInput.removeAttribute("required");
+            delete peppolInput.dataset.req;
+            document.getElementById("peppolStar").style.display = "none";
+        } else {
+            peppolInput.disabled = false;
+            peppolInput.setAttribute("required", "required");
+            peppolInput.dataset.req = "true";
+            document.getElementById("peppolStar").style.display = "inline";
+        }
+
+        updateProgress();
+    }
+
+    vatRadios.forEach(r => r.addEventListener("change", handleTaxAndPeppolState));
+    peppolNotReceived.addEventListener("change", handleTaxAndPeppolState);
+
+    // Auto-fill TIN from first 10 digits of TRN when "Registered"
+    vatTrnInput.addEventListener("input", function () {
+        this.value = this.value.replace(/\D/g, "");
+        const vatStatus = document.querySelector('input[name="vat_status"]:checked').value;
+        if (vatStatus === "Registered" && this.value.length >= 10 && !tinInput.value) {
+            tinInput.value = this.value.slice(0, 10);
+        }
+    });
+
+    // 4. File Size & Type Validation (2 MB per file, 6 MB total)
+    const fileInputs = form.querySelectorAll('input[type="file"]');
+    const MAX_FILE_BYTES = 2 * 1024 * 1024;
+    const MAX_TOTAL_BYTES = 6 * 1024 * 1024;
+    const ALLOWED_TYPES = ["application/pdf", "image/jpeg", "image/png"];
+
+    function checkFiles() {
+        let totalBytes = 0;
+        let allValid = true;
+
+        fileInputs.forEach(input => {
+            const group = input.closest(".field-group");
+            const statusEl = group.querySelector(".file-meta-status");
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                totalBytes += file.size;
+
+                if (!ALLOWED_TYPES.includes(file.type) || file.size > MAX_FILE_BYTES) {
+                    group.classList.add("has-error");
+                    allValid = false;
+                } else {
+                    group.classList.remove("has-error");
+                    statusEl.textContent = `✓ ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+                    statusEl.style.color = "#10b981";
+                }
+            }
+        });
+
+        totalUploadSizeText.textContent = (totalBytes / (1024 * 1024)).toFixed(2);
+        if (totalBytes > MAX_TOTAL_BYTES) {
+            totalUploadSizeText.style.color = "#dc2626";
+            allValid = false;
+        } else {
+            totalUploadSizeText.style.color = "inherit";
+        }
+        return allValid;
+    }
+
+    fileInputs.forEach(inp => inp.addEventListener("change", () => {
+        checkFiles();
+        updateProgress();
+    }));
+
+    // 5. Live Required Field Counter
+    function updateProgress() {
+        const reqFields = form.querySelectorAll('[data-req="true"]');
+        let completed = 0;
+
+        reqFields.forEach(field => {
+            if (field.type === "checkbox") {
+                if (field.checked) completed++;
+            } else if (field.type === "file") {
+                if (field.files && field.files.length > 0) completed++;
+            } else {
+                if (field.value.trim().length > 0) completed++;
+            }
+        });
+
+        totalRequiredCountEl.textContent = reqFields.length;
+        completedCountEl.textContent = completed;
+    }
+
+    form.addEventListener("input", updateProgress);
+    form.addEventListener("change", updateProgress);
+    handleTaxAndPeppolState();
+
+    // 6. Client-Side Validation & AJAX Submit
+    form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        let isValid = checkFiles();
+
+        // Validate UAE IBAN if UAE is selected
+        const country = document.querySelector('input[name="country"]:checked').value;
+        const ibanInput = document.getElementById("iban");
+        const cleanIban = ibanInput.value.replace(/\s+/g, "").toUpperCase();
+        if (country === "United Arab Emirates" && !/^AE\d{21}$/.test(cleanIban)) {
+            ibanInput.closest(".field-group").classList.add("has-error");
+            isValid = false;
+        } else {
+            ibanInput.closest(".field-group").classList.remove("has-error");
+        }
+
+        // Validate TRN (15 digits) & TIN (10 digits) when active
+        if (!vatTrnInput.disabled && !/^\d{15}$/.test(vatTrnInput.value.trim())) {
+            vatTrnInput.closest(".field-group").classList.add("has-error");
+            isValid = false;
+        } else {
+            vatTrnInput.closest(".field-group").classList.remove("has-error");
+        }
+
+        if (!tinInput.disabled && !/^\d{10}$/.test(tinInput.value.trim())) {
+            tinInput.closest(".field-group").classList.add("has-error");
+            isValid = false;
+        } else {
+            tinInput.closest(".field-group").classList.remove("has-error");
+        }
+
+        // Check all required fields
+        form.querySelectorAll('[data-req="true"]').forEach(field => {
+            const group = field.closest(".field-group");
+            const empty = field.type === "checkbox" ? !field.checked
+                        : field.type === "file" ? field.files.length === 0
+                        : field.value.trim() === "";
+            if (empty) {
+                group.classList.add("has-error");
+                isValid = false;
+            } else if (field !== ibanInput && field !== vatTrnInput && field !== tinInput) {
+                group.classList.remove("has-error");
+            }
+        });
+
+        if (!isValid) {
+            const firstErr = form.querySelector(".has-error");
+            if (firstErr) firstErr.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+        }
+
+        const submitBtn = document.getElementById("submitSupplierBtn");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting Information...";
+
+        try {
+            const formData = new FormData(form);
+            const response = await fetch(form.action, {
+                method: "POST",
+                body: formData,
+                headers: { "X-Requested-With": "XMLHttpRequest" }
+            });
+            const data = await response.json();
+
+            if (response.ok && data.status === "success") {
+                document.getElementById("submissionRefCode").textContent = data.reference_id || "SUP-2026-0001";
+                const successCard = document.getElementById("submissionSuccessCard");
+                successCard.classList.add("active");
+                form.reset();
+                handleTaxAndPeppolState();
+                successCard.scrollIntoView({ behavior: "smooth", block: "center" });
+            } else {
+                alert(data.message || "Please review the highlighted fields and try again.");
+            }
+        } catch (err) {
+            alert("Network error while submitting supplier details. Please try again.");
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Submit Information";
+        }
+    });
+});
+</script>
+{% endblock %}
