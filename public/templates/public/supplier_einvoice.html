@@ -38,11 +38,11 @@
 }
 
 /* =========================================================
-   HERO SECTION (MATCHING AL BARAQ THEME)
+   HERO SECTION (CLEAN & COMPACT)
 ========================================================= */
 .supplier-hero {
     position: relative;
-    padding: 120px 0 65px;
+    padding: 120px 0 56px;
     background-color: var(--hero-bg);
     background-image: url('{% static "public/images/contact-hero.jpg" %}');
     background-size: cover;
@@ -71,7 +71,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 14px;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
 }
 
 .back-link-pill {
@@ -145,8 +145,8 @@
 }
 
 .supplier-hero h1 {
-    margin: 0 0 12px;
-    font-size: clamp(32px, 4vw, 50px);
+    margin: 0 0 10px;
+    font-size: clamp(32px, 4vw, 52px);
     line-height: 1.1;
     font-weight: 800;
     letter-spacing: -1.2px;
@@ -158,51 +158,116 @@
     text-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
 }
 
-.hero-mandate-box {
-    margin-top: 22px;
-    background: rgba(15, 23, 42, 0.72);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(0, 229, 255, 0.28);
-    border-radius: 18px;
-    padding: 22px 26px;
-    color: #e2e8f0;
-}
-
-.hero-entity-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 22px;
-    padding-bottom: 14px;
-    margin-bottom: 14px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 13px;
-    color: #94a3b8;
-}
-
-.hero-entity-meta strong {
-    color: #ffffff;
-}
-
-.hero-mandate-box p {
+.supplier-hero-sub {
     margin: 0;
-    font-size: 14.5px;
-    line-height: 1.65;
+    max-width: 720px;
+    font-size: 15.5px;
+    line-height: 1.55;
     color: #cbd5e1;
 }
 
 /* =========================================================
-   STICKY PROGRESS & SECTION NAV BAR
+   SINGLE CONTINUOUS MOVING TICKER BAR BELOW HERO
 ========================================================= */
+.mandate-ticker-bar {
+    background: #06183a;
+    border-top: 1px solid rgba(0, 229, 255, 0.28);
+    border-bottom: 1px solid rgba(0, 229, 255, 0.28);
+    color: #e2e8f0;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.mandate-ticker-label {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 18px;
+    background: #03122d;
+    border-right: 1px solid rgba(0, 229, 255, 0.35);
+    color: #00e5ff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    box-shadow: 6px 0 16px rgba(3, 18, 45, 0.65);
+}
+
+.mandate-ticker-viewport {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.mandate-ticker-track {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    will-change: transform;
+    animation: continuousMarquee 42s linear infinite;
+}
+
+.mandate-ticker-bar:hover .mandate-ticker-track {
+    animation-play-state: paused;
+}
+
+.mandate-ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding-right: 48px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #e2e8f0;
+}
+
+.mandate-ticker-item strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.ticker-sep {
+    color: #00e5ff;
+    font-weight: 800;
+    opacity: 0.75;
+}
+
+@keyframes continuousMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* =========================================================
+   STICKY PROGRESS & SECTION NAV BAR (STICKS BELOW HEADER ON SCROLL)
+========================================================= */
+.sticky-tracker-placeholder {
+    width: 100%;
+}
+
 .sticky-tracker-bar {
-    position: sticky;
-    top: 72px; /* Adjust if your navbar height differs */
-    z-index: 40;
-    background: rgba(255, 255, 255, 0.94);
+    width: 100%;
+    z-index: 900;
+    background: #ffffff;
+    border-bottom: 1px solid var(--brand-border);
+    transition: box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.sticky-tracker-bar.is-stuck {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: var(--header-offset, 0px);
+    background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--brand-border);
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
 }
 
 .sticky-tracker-inner {
@@ -240,7 +305,7 @@
 .section-pill:hover,
 .section-pill.active {
     border-color: var(--accent-cyan);
-    background: rgba(37, 99, 235, 0.08);
+    background: rgba(37, 99, 235, 0.09);
     color: var(--accent-cyan);
 }
 
@@ -257,21 +322,23 @@
     font-weight: 800;
 }
 
-.progress-counter-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 7px 14px;
-    border-radius: 10px;
-    background: #03122d;
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 700;
+/* Light green state when a section's details are filled */
+.section-pill.is-completed {
+    border-color: #6ee7b7;
+    background: #ecfdf5;
+    color: #047857;
 }
 
-.progress-counter-badge span {
-    color: #00e5ff;
-    font-weight: 800;
+.section-pill.is-completed:hover,
+.section-pill.is-completed.active {
+    border-color: #10b981;
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.section-pill.is-completed .pill-letter {
+    background: #10b981;
+    color: #ffffff;
 }
 
 /* =========================================================
@@ -280,7 +347,7 @@
 .supplier-main {
     width: min(1240px, 90%);
     margin: 0 auto;
-    padding: 40px 0 90px;
+    padding: 36px 0 90px;
 }
 
 .checklist-banner {
@@ -330,7 +397,7 @@
     padding: 34px 38px;
     margin-bottom: 28px;
     box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
-    scroll-margin-top: 150px;
+    scroll-margin-top: calc(var(--header-offset, 0px) + 74px);
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -355,8 +422,8 @@
     width: 36px;
     height: 36px;
     border-radius: 10px;
-    background: #03122d;
-    color: #00e5ff;
+    background: var(--accent-cyan);
+    color: #ffffff;
     font-size: 16px;
     font-weight: 800;
     flex-shrink: 0;
@@ -680,8 +747,9 @@ select:disabled {
     .form-section-card {
         padding: 24px 20px;
     }
-    .sticky-tracker-bar {
-        position: static;
+    .mandate-ticker-label {
+        padding: 0 12px;
+        font-size: 11px;
     }
 }
 </style>
@@ -691,7 +759,7 @@ select:disabled {
 <div class="supplier-page">
 
     <!-- =====================================================
-         HERO HEADER
+         HERO HEADER (CLEANED UP)
     ====================================================== -->
     <section class="supplier-hero">
         <div class="supplier-hero-inner">
@@ -713,36 +781,63 @@ select:disabled {
                 Supplier <span class="highlight">Details Form.</span>
             </h1>
 
-            <div class="hero-mandate-box">
-                <div class="hero-entity-meta">
-                    <span><strong>Entity:</strong> Al Baraq Elect. Ware Tr.</span>
-                    <span><strong>Address:</strong> Shop No. 14 &amp; 15, Hafida Ibrahim St., Al Ghuwair, Sharjah, UAE</span>
-                    <span><strong>VAT TRN:</strong> 100XXXXXXXXXXXX</span>
-                    <span><strong>Peppol ID:</strong> 0235:XXXXXXXXXX</span>
-                </div>
-                <p>
-                    <strong>For UAE E-Invoicing from 1 January 2027:</strong> Your invoices to us must come through the UAE e-invoicing system and must match our records before we can pay them. Complete the required fields marked <span style="color:#ff6b6b; font-weight:800;">*</span>. Email, contact details, bank details, IBAN, TRN certificate and trade licence are required. Overseas suppliers: select <em>“Overseas”</em> and leave TRN, TIN and Peppol ID blank.
-                </p>
-            </div>
+            <p class="supplier-hero-sub">
+                Register your business, tax, banking, and Peppol e-invoicing records with Al Baraq Elect. Ware Tr. ahead of the 1 January 2027 UAE e-invoicing mandate.
+            </p>
 
         </div>
     </section>
 
     <!-- =====================================================
-         STICKY SECTION NAV & REQUIRED FIELD TRACKER
+         CONTINUOUS SINGLE-LINE MOVING MANDATE & ENTITY TICKER
     ====================================================== -->
-    <div class="sticky-tracker-bar">
-        <div class="sticky-tracker-inner">
-            <nav class="section-pills" aria-label="Form sections">
-                <a href="#secA" class="section-pill"><span class="pill-letter">A</span> Your Business</a>
-                <a href="#secB" class="section-pill"><span class="pill-letter">B</span> Tax Registration</a>
-                <a href="#secC" class="section-pill"><span class="pill-letter">C</span> Registered Address</a>
-                <a href="#secD" class="section-pill"><span class="pill-letter">D</span> E-Invoicing &amp; Bank</a>
-                <a href="#secE" class="section-pill"><span class="pill-letter">E</span> Confirmation</a>
-            </nav>
+    <div class="mandate-ticker-bar" role="region" aria-label="UAE E-Invoicing Notice and Entity Details">
+        <div class="mandate-ticker-label">
+            ⚡ UAE E-INVOICING (1 JAN 2027)
+        </div>
+        <div class="mandate-ticker-viewport">
+            <div class="mandate-ticker-track">
+                <!-- Pass 1 -->
+                <div class="mandate-ticker-item">
+                    <span><strong>Entity:</strong> Al Baraq Elect. Ware Tr.</span>
+                    <span class="ticker-sep">•</span>
+                    <span><strong>Address:</strong> Shop No. 14 &amp; 15, Hafida Ibrahim St., Al Ghuwair, Sharjah, UAE</span>
+                    <span class="ticker-sep">•</span>
+                    <span><strong>VAT TRN:</strong> 100XXXXXXXXXXXX</span>
+                    <span class="ticker-sep">•</span>
+                    <span><strong>Peppol ID:</strong> 0235:XXXXXXXXXX</span>
+                    <span class="ticker-sep">•</span>
+                    <span><strong>Notice:</strong> From 1 January 2027, invoices must come through the UAE e-invoicing system and match our records before payment. Fields marked <strong style="color:#ff6b6b;">*</strong> (email, contact, bank/IBAN, TRN certificate &amp; trade licence) are required. Overseas suppliers: select <em>“Overseas”</em> and leave TRN, TIN &amp; Peppol ID blank.</span>
+                </div>
+                <!-- Pass 2 (Seamless Loop Duplicate) -->
+                <div class="mandate-ticker-item" aria-hidden="true">
+                    <span><strong>Entity:</strong> Al Baraq Elect. Ware Tr.</span>
+                    <span class="ticker-sep">•</span>
+                    <span><strong>Address:</strong> Shop No. 14 &amp; 15, Hafida Ibrahim St., Al Ghuwair, Sharjah, UAE</span>
+                    <span class="ticker-sep">•</span>
+                    <span><strong>VAT TRN:</strong> 100XXXXXXXXXXXX</span>
+                    <span class="ticker-sep">•</span>
+                    <span><strong>Peppol ID:</strong> 0235:XXXXXXXXXX</span>
+                    <span class="ticker-sep">•</span>
+                    <span><strong>Notice:</strong> From 1 January 2027, invoices must come through the UAE e-invoicing system and match our records before payment. Fields marked <strong style="color:#ff6b6b;">*</strong> (email, contact, bank/IBAN, TRN certificate &amp; trade licence) are required. Overseas suppliers: select <em>“Overseas”</em> and leave TRN, TIN &amp; Peppol ID blank.</span>
+                </div>
+            </div>
+        </div>
+    </div>
 
-            <div class="progress-counter-badge">
-                <span id="completedCount">0</span> / <span id="totalRequiredCount">0</span> required fields completed
+    <!-- =====================================================
+         STICKY SECTION NAV BAR
+    ====================================================== -->
+    <div class="sticky-tracker-placeholder" id="stickyTrackerPlaceholder">
+        <div class="sticky-tracker-bar" id="stickyTrackerBar">
+            <div class="sticky-tracker-inner">
+                <nav class="section-pills" aria-label="Form sections">
+                    <a href="#secA" class="section-pill active" data-target="secA"><span class="pill-letter">A</span> Your Business</a>
+                    <a href="#secB" class="section-pill" data-target="secB"><span class="pill-letter">B</span> Tax Registration</a>
+                    <a href="#secC" class="section-pill" data-target="secC"><span class="pill-letter">C</span> Registered Address</a>
+                    <a href="#secD" class="section-pill" data-target="secD"><span class="pill-letter">D</span> E-Invoicing &amp; Bank</a>
+                    <a href="#secE" class="section-pill" data-target="secE"><span class="pill-letter">E</span> Confirmation</a>
+                </nav>
             </div>
         </div>
     </div>
@@ -1133,14 +1228,106 @@ select:disabled {
 <script>
 document.addEventListener("DOMContentLoaded", function () {
     const form = document.getElementById("supplierEinvoiceForm");
-    const completedCountEl = document.getElementById("completedCount");
-    const totalRequiredCountEl = document.getElementById("totalRequiredCount");
     const totalUploadSizeText = document.getElementById("totalUploadSizeText");
+
+    // ---------------------------------------------------------
+    // 0. STICKY TRACKER BAR ON SCROLL (PINS DIRECTLY BELOW HEADER)
+    // ---------------------------------------------------------
+    const placeholder = document.getElementById("stickyTrackerPlaceholder");
+    const trackerBar = document.getElementById("stickyTrackerBar");
+    const sectionPills = document.querySelectorAll(".section-pill");
+    const formSections = document.querySelectorAll(".form-section-card");
+
+    function getHeaderHeight() {
+        const siteHeader = document.querySelector("header, nav.navbar, .site-header");
+        if (siteHeader) {
+            const style = window.getComputedStyle(siteHeader);
+            if (style.position === "fixed" || style.position === "sticky") {
+                return siteHeader.offsetHeight;
+            }
+        }
+        return 0;
+    }
+
+    function handleStickyAndScrollSpy() {
+        const headerHeight = getHeaderHeight();
+        document.documentElement.style.setProperty("--header-offset", headerHeight + "px");
+
+        const rect = placeholder.getBoundingClientRect();
+        if (rect.top <= headerHeight) {
+            if (!trackerBar.classList.contains("is-stuck")) {
+                placeholder.style.height = trackerBar.offsetHeight + "px";
+                trackerBar.classList.add("is-stuck");
+            }
+        } else {
+            if (trackerBar.classList.contains("is-stuck")) {
+                trackerBar.classList.remove("is-stuck");
+                placeholder.style.height = "auto";
+            }
+        }
+
+        // Highlight active section pill while scrolling
+        let currentSectionId = "secA";
+        const offsetTrigger = headerHeight + trackerBar.offsetHeight + 40;
+        formSections.forEach(sec => {
+            const top = sec.getBoundingClientRect().top;
+            if (top <= offsetTrigger) {
+                currentSectionId = sec.id;
+            }
+        });
+
+        sectionPills.forEach(pill => {
+            pill.classList.toggle("active", pill.dataset.target === currentSectionId);
+        });
+    }
+
+    window.addEventListener("scroll", handleStickyAndScrollSpy, { passive: true });
+    window.addEventListener("resize", handleStickyAndScrollSpy);
+    handleStickyAndScrollSpy();
+
+    // Smooth scroll on section pill click
+    sectionPills.forEach(pill => {
+        pill.addEventListener("click", function (e) {
+            e.preventDefault();
+            const target = document.getElementById(this.dataset.target);
+            if (target) {
+                const headerHeight = getHeaderHeight();
+                const y = target.getBoundingClientRect().top + window.scrollY - headerHeight - trackerBar.offsetHeight - 16;
+                window.scrollTo({ top: y, behavior: "smooth" });
+            }
+        });
+    });
 
     // Set default today's date
     const dateInput = document.getElementById("signatory_date");
     if (dateInput && !dateInput.value) {
         dateInput.value = new Date().toISOString().split("T")[0];
+    }
+
+    // ---------------------------------------------------------
+    // SECTION COMPLETION STATE -> TURNS NAV PILL LIGHT GREEN
+    // ---------------------------------------------------------
+    function updateSectionCompletionPills() {
+        sectionPills.forEach(pill => {
+            const section = document.getElementById(pill.dataset.target);
+            if (!section) return;
+
+            const reqFields = section.querySelectorAll('[data-req="true"]');
+            let isSectionComplete = true;
+
+            reqFields.forEach(field => {
+                if (field.disabled) return;
+                if (field.type === "checkbox") {
+                    if (!field.checked) isSectionComplete = false;
+                } else if (field.type === "file") {
+                    if (!field.files || field.files.length === 0) isSectionComplete = false;
+                } else {
+                    if (field.value.trim() === "") isSectionComplete = false;
+                }
+            });
+
+            pill.classList.toggle("is-completed", isSectionComplete);
+        });
     }
 
     // 1. Conditional Issuing Authority ("Other")
@@ -1159,7 +1346,7 @@ document.addEventListener("DOMContentLoaded", function () {
             delete otherAuthInput.dataset.req;
             otherAuthInput.value = "";
         }
-        updateProgress();
+        updateSectionCompletionPills();
     });
 
     // 2. Conditional Country ("United Arab Emirates" vs "Other")
@@ -1189,7 +1376,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 delete otherCountryInput.dataset.req;
                 otherCountryInput.value = "";
             }
-            updateProgress();
+            updateSectionCompletionPills();
         });
     });
 
@@ -1248,7 +1435,7 @@ document.addEventListener("DOMContentLoaded", function () {
             document.getElementById("peppolStar").style.display = "inline";
         }
 
-        updateProgress();
+        updateSectionCompletionPills();
     }
 
     vatRadios.forEach(r => r.addEventListener("change", handleTaxAndPeppolState));
@@ -1303,33 +1490,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     fileInputs.forEach(inp => inp.addEventListener("change", () => {
         checkFiles();
-        updateProgress();
+        updateSectionCompletionPills();
     }));
 
-    // 5. Live Required Field Counter
-    function updateProgress() {
-        const reqFields = form.querySelectorAll('[data-req="true"]');
-        let completed = 0;
+    form.addEventListener("input", updateSectionCompletionPills);
+    form.addEventListener("change", updateSectionCompletionPills);
 
-        reqFields.forEach(field => {
-            if (field.type === "checkbox") {
-                if (field.checked) completed++;
-            } else if (field.type === "file") {
-                if (field.files && field.files.length > 0) completed++;
-            } else {
-                if (field.value.trim().length > 0) completed++;
-            }
-        });
-
-        totalRequiredCountEl.textContent = reqFields.length;
-        completedCountEl.textContent = completed;
-    }
-
-    form.addEventListener("input", updateProgress);
-    form.addEventListener("change", updateProgress);
     handleTaxAndPeppolState();
 
-    // 6. Client-Side Validation & AJAX Submit
+    // 5. Client-Side Validation & AJAX Submit
     form.addEventListener("submit", async function (e) {
         e.preventDefault();
         let isValid = checkFiles();
