@@ -1085,7 +1085,7 @@
                 <span class="supplier-portal-icon">⚡</span>
                 <div>
                     <div class="supplier-portal-title">
-                        Are you a Supplier to Al Baraq?
+                        Are you a Supplier/Customer to Al Baraq?
                     </div>
                     <div class="supplier-portal-desc">
                         Complete your mandatory UAE E-Invoicing &amp; tax registration details (Form SUP-01).
@@ -1094,7 +1094,7 @@
             </div>
 
             <a href="{% url 'public:supplier_einvoice' %}" class="supplier-portal-btn">
-                Supplier E-Invoicing Portal ↗
+                Supplier/Customer E-Invoicing Portal
             </a>
         </div>
 
@@ -1511,6 +1511,33 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     }
+
+
+    /* ---------------------------------------------------------
+3B. SMOOTH PAGE TRANSITION FOR SUPPLIER E-INVOICING PORTAL
+    --------------------------------------------------------- */
+
+    const portalLinks = document.querySelectorAll('a[href*="supplier-einvoice"]');
+    portalLinks.forEach(function (link) {
+        link.addEventListener("click", function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            const destination = this.href;
+
+            document.body.style.transition = "opacity 0.22s ease";
+            document.body.style.opacity = "0";
+
+            setTimeout(function () {
+                window.location.href = destination;
+            }, 210);
+        });
+    });
+
+    window.addEventListener("pageshow", function (e) {
+        if (e.persisted) {
+            document.body.style.opacity = "1";
+        }
+    });
 
 });
 
